@@ -1,0 +1,100 @@
+# Gera grade.js sozinho a cada envio que mexa em MP3 (qualquer
+# caixa: .mp3/.Mp3/.mP3/.MP3), slides, config, programacao,
+# grade ou ferramenta, em main/master (Radio GitHub v3.2.2).
+# Slides em qualquer caixa (slides/, Slides/, SLIDES/) dispara
+# igual: a grade lista os slides com a caixa real do disco.
+# Envio que nao mexe nisso nao dispara (nada para regenerar).
+# Pasta/MP3 novo enviado ao GitHub entra na grade sem depender do PC.
+#
+# Robustez a pushes seguidos (v3.0.1, mantida na v3.0.2): cada tentativa parte da PONTA
+# ATUAL da branch (fetch + reset), gera a grade da arvore nova e tenta
+# push. Se outro push entrou no meio, o push e rejeitado (nunca ha
+# rebase/conflito em grade.js): o robo busca a ponta nova, regenera
+# incluindo o que chegou e tenta de novo, ate 5 tentativas. Falha
+# final e declarada (job vermelho) sem commitar grade quebrada.
+# grade.js esta nos paths: apagar/alterar a grade na mao dispara a
+# regeneracao. Sem loop: o commit do robo leva [skip ci] e o job
+# tambem ignora o actor github-actions[bot].
+# Botao manual: aba Actions > "Gerar grade da radio" > Run workflow
+# (workflow_dispatch, funciona em qualquer branch escolhida).
+# Push automatico so em main/master: se a branch padrao do
+# repositorio for outra, renomeie para main ou acrescente o nome dela
+# em branches abaixo (o botao manual funciona sem isso).
+name: Gerar grade da radio
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "*.mp3"
+      - "*.Mp3"
+      - "*.mP3"
+      - "*.MP3"
+      - "**/*.mp3"
+      - "**/*.Mp3"
+      - "**/*.mP3"
+      - "**/*.MP3"
+      - "slides/**"
+      - "[Ss][Ll][Ii][Dd][Ee][Ss]/**"
+      - "config.js"
+      - "programacao.js"
+      - "grade.js"
+      - "Montar_Programacao.pyw"
+      - ".github/workflows/gerar-grade.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gerar-grade-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gerar-grade:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar a ponta atual da branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Uma varredura so: --gerar valida a programacao ANTES de
+      # varrer os MP3 e recusa sem tocar na grade se estiver
+      # invalida (nao precisa de passo --validar separado).
+      - name: Gerar grade.js da ponta atual e commitar se mudou
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for tentativa in 1 2 3 4 5; do
+            echo "== Tentativa $tentativa de 5: ponta atual de $BRANCH =="
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/$BRANCH"
+            if ! python3 Montar_Programacao.pyw --gerar; then
+              echo "::error::Geracao recusada/falhou: veja o log acima (a ferramenta nomeia o motivo: programacao invalida, grade vazia ou outra falha). Nada foi commitado; corrija e envie de novo ou use Run workflow."
+              exit 1
+            fi
+            if [ -z "$(git status --porcelain -- grade.js)" ]; then
+              echo "grade.js ja estava atual na ponta da branch: nada para commitar."
+              exit 0
+            fi
+            git add grade.js
+            git commit -m "Gerar grade.js automaticamente [skip ci]"
+            if git push origin "HEAD:$BRANCH"; then
+              echo "grade.js commitado na tentativa $tentativa."
+              exit 0
+            fi
+            echo "Push rejeitado (outro envio entrou no meio). Regenerando da ponta nova..."
+          done
+          echo "::error::Nao consegui commitar a grade apos 5 tentativas (envios seguidos demais ou branch protegida). Nada quebrado foi commitado; use Actions > Run workflow para tentar de novo."
+          exit 1

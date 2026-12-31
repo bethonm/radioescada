@@ -1,0 +1,46 @@
+HORA CERTA HHMM (v3.2.2)
+========================
+Arquivos HHMM.mp3 (0000.mp3 a 2359.mp3) com a fala da hora/minuto.
+Virada da hora toca HH00; evento toca o minuto exato (07:05 = 0705).
+Passo hora-certa em minuto sem arquivo (nem HHMM exato, nem
+mapeamento 12h, nem legado hora-HH) fica em silencio: o passo
+e pulado, sem fala substituta, e a sequencia segue.
+Passo hora-certa em minuto sem arquivo (nem HHMM exato, nem
+mapeamento 12h, nem legado hora-HH) fica em silencio: o passo
+e pulado, sem fala substituta, e a sequencia segue.
+Sem arquivos 13-23, tarde/noite usa relogio 12h (13:05 toca 0105);
+arquivo 13-23, se existir, tem precedencia. Sinal legado, nesta
+precedencia: sinal.mp3 > sinal-hora.mp3 > sinal_hora.mp3 >
+Hora.mp3 (este ultimo so candidato, sem sinal legado, com aviso
+no Resumo: confira de ouvido se e o sinal mesmo; na copia atual
+ele e tom de 1,36 s, sem fala).
+Legado hora-00..23.mp3 continua valendo como reserva. Formato
+MP3 64-96 kbps mono basta. Duplicado exato em dois nomes fala a
+hora errada num deles: o Resumo nomeia (duplicadas
+agregadas com total quando sao muitas), confira. Nesta copia,
+os antigos 0108-0115 (que falavam 1:00-1:07) foram
+SUBSTITUIDOS na v3.1.5 por fala gerada certa de 1:08 a 1:15,
+conferida por transcricao automatica; a voz gerada pode
+diferir do conjunto original.
+ANTES DE DIVULGAR: ouvir o sinal Hora.mp3 e os arquivos
+0108-0115; se a voz gerada destoar, regrave na voz do
+conjunto.
+Depois de mexer, gere a grade no PC ou envie ao GitHub (Actions gera
+sozinha). Esta pasta sobe inteira, inclusive este LEIA-ME publico.
+
+Sinal e hora editaveis separados (v3.2.2): sinal/sinalMinutos/
+sinalQuantidade/sinalModo/sinalJanelaSegundos e horaCerta/
+horaCertaMinutos/horaCertaQuantidade/horaCertaModo/
+horaCertaJanelaSegundos, sinalHoraOrdem e
+supressaoSinalHoraMinutos - aba Grade automatica ou config.js.
+Marca :30 fala HH30 exato; 13-23 sem arquivo usa 12h.
+
+Supressao (v3.2.2): evento com sinal/hora suprime no maximo
+UMA marca automatica de cada tipo, com os tipos independentes
+(passo sinal so suprime o sinal automatico, passo hora-certa
+so suprime a fala; um nao suprime a marca do outro), a mais proxima do inicio
+do evento dentro de supressaoSinalHoraMinutos (padrao 10,
+teto 1440), somente do mesmo dia do evento - supressao
+grande nao come o 00:00 do dia seguinte nem apaga o dia:
+evento 23:55 com 1440 suprime so a marca mais proxima
+daquele dia/tipo, as demais tocam. 0 desliga (toca os dois).

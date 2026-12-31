@@ -1,0 +1,25 @@
+MUSICAS DE FORRO (pasta nova, vazia por enquanto) (v3.2.2)
+==========================================================
+
+Esta pasta vem vazia, so com .gitkeep (mantem a pasta viva no
+Git) e este LEIA-ME. Pasta vazia nao entra na grade.
+Ao colocar MP3 aqui, a pasta entra na grade sozinha (gere a
+grade no PC ou envie ao GitHub: o Actions gera), mas so TOCA
+com regra: bloco no config.js com pasta: "forro"
+(entende musicas/forro), insercao automatica no config.js
+ou passo de evento no programacao.js. Sem regra, entra na
+grade e nao toca - ler nao e tocar. Ver MANUAL.txt.
+
+Formato: MP3, 96-128 kbps recomendado (mono ou estereo).
+Nomeacao recomendada para arquivo NOVO: sem acento, sem
+espaco, minusculo, com hifen. Nome com acento/espaco toca
+(o app codifica o caminho): nao precisa renomear arquivo
+existente do dono.
+
+ENVIO AO GITHUB: esta pasta sobe inteira na lista branca,
+INCLUSIVE este LEIA-ME.txt, e fica publica como o resto do
+repositorio: nada de anotacao privada nele.
+
+pastasNovasNaRotacao:true (v3.2.1) faz pasta nova de musica
+entrar sozinha na rotacao do bloco de periodo; false (padrao)
+pede regra (bloco/insercao/evento), como acima.

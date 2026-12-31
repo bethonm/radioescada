@@ -1,0 +1,49 @@
+MUSICAS POR PERIODO DO DIA (v3.2.2)
+===================================
+
+Subpastas: madrugada/ manha/ tarde/ noite/ (cada uma com seu LEIA-ME)
+e forro/ pagode/ (vazias, com .gitkeep e LEIA-ME proprio;
+pasta nova so toca com regra - ver o LEIA-ME de cada uma).
+Qual pasta toca em qual horario/dia: blocos no config.js.
+Pasta do bloco vazia: o motor usa as musicas das outras pastas.
+Nenhuma musica em nenhuma pasta: o app mostra aviso de grade vazia.
+
+Formato: MP3, 96 a 128 kbps (mono ou estereo). Acima disso estoura o teto
+de 1 GB do GitHub Pages e a banda de 100 GB/mes muito mais rapido.
+Nomeacao recomendada para arquivo NOVO: sem acento, sem espaco,
+minusculo, com hifen (evita confusao no GitHub/Windows).
+  Exemplo bom:  nome-da-musica.mp3
+  Evite em arquivo novo: Nome da Musica (1).MP3
+Nome com acento/espaco TOCA (o app codifica o caminho): nao
+precisa renomear arquivo/pasta existente do dono - as pastas
+vinhetão/ e spot saída/ e os arquivos com acento sao exemplo
+que toca.
+Arquivo com nome invalido (caractere quebrado/surrogate no
+nome) e pulado na geracao, nomeado no aviso, e o app avisa sem
+cair: nao toca ate renomear com nome valido e gerar/enviar de
+novo. Renomear e a correcao do dono.
+Titulo mostrado no app: vem do nome do arquivo (hifen vira espaco).
+Teto pratico: o site inteiro tem 1 GB. A 96 kbps, 1 hora de audio ~= 43 MB;
+1 GB ~= 23 horas de audio no total (musicas + vinhetas + comerciais).
+Depois de mexer nas pastas, gere a grade: no PC com
+Montar_Programacao.pyw ("Gerar grade.js") ou sozinha no GitHub pelo
+Actions a cada envio que mexa em MP3/config/programacao em
+main/master (ou Run workflow). Sem grade nova o app nao enxerga arquivo novo.
+E pasta nova so toca com regra (bloco/insercao/evento) - ver MANUAL.
+
+ENVIO AO GITHUB: esta pasta sobe inteira na lista branca, INCLUSIVE
+este LEIA-ME.txt - pode subir junto, nao precisa excluir um a um.
+Ele fica publico como o resto do repositorio: nao escreva anotacao
+privada nele. (MANUAL, PASSO_A_PASSO e backups/ ficam so no PC; a
+ferramenta SOBE para o Actions gerar a grade.)
+
+Repeticao minima (v3.2.1): repeticaoMinimaMusicaMinutos e
+repeticaoMinimaArtistaMinutos (0 desliga). Artista vem do nome
+"Artista - Musica.mp3" (prefixo de faixa "01 - " e ignorado,
+acento/caixa nao separam o mesmo artista); sem " - ", sem
+artista. A regra vale tambem na virada do dia (a linha semeia
+com o dia anterior); acervo pequeno relaxa sem buraco e o
+Resumo/previa nomeiam o relaxamento, com o da virada nomeado
+a parte - sem garantia com acervo pequeno.
+pastasNovasNaRotacao:true poe pasta nova de musica na rotacao
+do bloco de periodo sozinha.

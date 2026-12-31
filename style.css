@@ -1,0 +1,229 @@
+:root{
+  --fundo:#0b1220; --fundo-cartao:#131e33; --texto:#f5f7fa;
+  --texto-suave:#c3cede; --destaque:#ffb703; --destaque-texto:#1a1200;
+  --borda:#2c3d5c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--fundo); color:var(--texto);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  min-height:100dvh; display:flex; justify-content:center;
+  padding:16px 12px 28px;
+}
+.cartao{
+  width:100%; max-width:480px; background:var(--fundo-cartao);
+  border:1px solid var(--borda); border-radius:20px;
+  padding:20px 18px; text-align:center; align-self:flex-start;
+}
+.logo{max-width:100%; max-height:180px; object-fit:contain; display:block; margin:0 auto}
+.nome{font-size:1.6rem; margin:10px 0 0}
+.slogan{color:var(--texto-suave); margin:4px 0 0}
+.slide{width:100%; max-height:220px; object-fit:cover; border-radius:14px; margin-top:14px; display:block}
+.slide[hidden]{display:none}
+.relogio{margin-top:16px}
+.hora{font-size:3.2rem; font-weight:800; line-height:1.05; font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.data{color:var(--texto-suave); font-size:1.05rem; margin-top:2px; min-height:1.4em}
+.tocando{margin-top:18px; border-top:1px solid var(--borda); padding-top:14px}
+.rotulo{color:var(--destaque); font-weight:700; text-transform:uppercase; font-size:.8rem; letter-spacing:.12em}
+.titulo{font-size:1.25rem; font-weight:700; margin-top:6px; overflow-wrap:anywhere}
+.detalhe{color:var(--texto-suave); margin-top:4px; min-height:1.3em}
+.barra{height:8px; background:var(--borda); border-radius:99px; margin-top:12px; overflow:hidden}
+.progresso{height:100%; width:0; background:var(--destaque); border-radius:99px}
+.aviso{background:#3a2b00; color:#ffe1a8; border:1px solid #8a6a00; border-radius:12px; padding:10px 12px; margin:14px 0 0}
+.controles{margin-top:18px}
+.btn-play{
+  width:92px; height:92px; border-radius:50%; border:0; cursor:pointer;
+  background:var(--destaque); color:var(--destaque-texto);
+  font-size:2.2rem; line-height:1;
+}
+.btn-play[hidden]{display:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--destaque); outline-offset:2px}
+.toque{font-weight:700; color:var(--destaque); margin:10px 0 0}
+.volume{display:flex; align-items:center; gap:10px; margin-top:16px}
+.volume button{
+  background:transparent; color:var(--texto); border:1px solid var(--borda);
+  border-radius:12px; width:48px; height:44px; font-size:1.2rem; cursor:pointer;
+}
+.volume input{flex:1; accent-color:var(--destaque); height:44px}
+.autoplay{display:flex; gap:10px; align-items:center; justify-content:center; margin-top:8px; color:var(--texto-suave); cursor:pointer; min-height:44px}
+.autoplay input{width:22px; height:22px; accent-color:var(--destaque)}
+.acoes{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:12px}
+.acoes button,.redes a{
+  background:transparent; color:var(--texto); border:1px solid var(--borda);
+  border-radius:99px; padding:11px 18px; font-size:1rem; cursor:pointer;
+  text-decoration:none; display:inline-block;
+}
+.acoes button[hidden]{display:none}
+.redes{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:12px}
+.redes:empty{display:none}
+.rodape{color:var(--texto-suave); font-size:.85rem; margin:18px 0 0; line-height:1.45}
+@media (max-width:380px){ .hora{font-size:2.6rem} }
+
+/* Fronteira 921-958px de altura, tela larga (v1.6): sem degraus,
+   em 921px a compactacao moderada desligava de uma vez e o layout
+   inteiro (logo 180 + slide 220 + aviso + titulo em 2 linhas)
+   empurrava o play para ~940-970px - fora da dobra em 921-958px,
+   com salto de layout na fronteira. Degraus graduados acima da
+   faixa moderada, pior caso (logo+nome+slogan+slide+aviso+titulo
+   2 linhas) estimado: 921-960px play termina ~760px; 961-1020px
+   ~815px; 1021-1100px ~895px; acima de 1100px o layout cheio
+   (~970px) ja cabe. Play dentro da dobra em toda altura, sem
+   salto unico grande ao cruzar 920/960/1020/1100px. */
+@media (min-height:921px) and (max-height:960px){
+  body{padding:11px 12px 22px}
+  .cartao{padding:15px 17px}
+  .logo{max-height:128px}
+  .nome{font-size:1.4rem;margin-top:7px}
+  .slogan{font-size:.98rem;margin-top:2px}
+  .slide{max-height:155px;margin-top:11px;object-fit:contain}
+  .relogio{margin-top:11px}
+  .hora{font-size:2.8rem}
+  .data{font-size:1rem;min-height:1.28em}
+  .tocando{margin-top:13px;padding-top:11px}
+  .titulo{font-size:1.15rem;margin-top:5px}
+  .detalhe{margin-top:3px;min-height:1.22em}
+  .barra{margin-top:10px}
+  .aviso{margin-top:11px;padding:9px 12px}
+  .controles{margin-top:13px}
+  .btn-play{width:84px;height:84px;font-size:2.05rem}
+  .volume{margin-top:13px}
+  .acoes{margin-top:10px}
+  .redes{margin-top:10px}
+  .rodape{margin-top:15px}
+}
+@media (min-height:961px) and (max-height:1020px){
+  body{padding:12px 12px 24px}
+  .cartao{padding:16px 18px}
+  .logo{max-height:145px}
+  .nome{font-size:1.45rem;margin-top:8px}
+  .slogan{font-size:1rem;margin-top:3px}
+  .slide{max-height:175px;margin-top:12px;object-fit:contain}
+  .relogio{margin-top:12px}
+  .hora{font-size:2.95rem}
+  .data{font-size:1.02rem;min-height:1.3em}
+  .tocando{margin-top:14px;padding-top:12px}
+  .titulo{font-size:1.18rem;margin-top:5px}
+  .detalhe{margin-top:3px;min-height:1.25em}
+  .barra{margin-top:11px}
+  .aviso{margin-top:12px;padding:10px 12px}
+  .controles{margin-top:14px}
+  .btn-play{width:88px;height:88px;font-size:2.1rem}
+  .volume{margin-top:14px}
+  .acoes{margin-top:11px}
+  .redes{margin-top:11px}
+  .rodape{margin-top:16px}
+}
+@media (min-height:1021px) and (max-height:1100px){
+  body{padding:14px 12px 26px}
+  .cartao{padding:18px}
+  .logo{max-height:165px}
+  .nome{font-size:1.55rem;margin-top:9px}
+  .slogan{font-size:1.03rem;margin-top:4px}
+  .slide{max-height:200px;margin-top:13px;object-fit:contain}
+  .relogio{margin-top:14px}
+  .hora{font-size:3.1rem}
+  .data{font-size:1.04rem;min-height:1.32em}
+  .tocando{margin-top:16px;padding-top:13px}
+  .titulo{font-size:1.22rem;margin-top:5px}
+  .detalhe{margin-top:4px;min-height:1.28em}
+  .barra{margin-top:12px}
+  .aviso{margin-top:13px;padding:10px 12px}
+  .controles{margin-top:16px}
+  .btn-play{width:90px;height:90px;font-size:2.15rem}
+  .volume{margin-top:15px}
+  .acoes{margin-top:11px}
+  .redes{margin-top:11px}
+  .rodape{margin-top:17px}
+}
+
+/* Celular baixo / paisagem: compacta logo, slide, relogio e
+   espacamentos para o botao de play caber na primeira dobra, sem
+   cortar nada (logo/slide com object-fit:contain, sem corte).
+   Faixa moderada ate 920px de altura (v1.5): sem ela, viewport de
+   701-860px (ex.: 780px) cortava o play, pois a compactacao forte
+   so comecava em 700px. Conta do pior caso moderado (logo+nome+
+   slogan+slide+aviso): play termina ~665px, dentro da dobra. */
+@media (max-height:920px){
+  body{padding:10px 11px 20px}
+  .cartao{padding:14px 16px}
+  .logo{max-height:110px}
+  .nome{font-size:1.35rem;margin-top:6px}
+  .slogan{font-size:.95rem;margin-top:2px}
+  .slide{max-height:130px;margin-top:10px;object-fit:contain}
+  .relogio{margin-top:10px}
+  .hora{font-size:2.6rem}
+  .data{font-size:.98rem;min-height:1.25em}
+  .tocando{margin-top:12px;padding-top:10px}
+  .titulo{font-size:1.12rem;margin-top:4px}
+  .detalhe{margin-top:3px;min-height:1.2em}
+  .barra{margin-top:10px}
+  .aviso{margin-top:10px;padding:9px 11px}
+  .controles{margin-top:12px}
+  .btn-play{width:80px;height:80px;font-size:2rem}
+  .volume{margin-top:12px}
+  .acoes{margin-top:10px}
+  .redes{margin-top:10px}
+  .rodape{margin-top:14px}
+}
+@media (max-height:760px){
+  body{padding:8px 10px 16px}
+  .cartao{padding:12px 14px;border-radius:16px}
+  .logo{max-height:92px}
+  .nome{font-size:1.25rem;margin-top:6px}
+  .slogan{font-size:.95rem}
+  .slide{max-height:112px;margin-top:8px;object-fit:contain}
+  .relogio{margin-top:8px}
+  .hora{font-size:2.2rem}
+  .data{font-size:.95rem;min-height:1.2em}
+  .tocando{margin-top:10px;padding-top:8px}
+  .titulo{font-size:1.05rem;margin-top:3px}
+  .detalhe{margin-top:2px;min-height:1.15em}
+  .barra{margin-top:8px}
+  .aviso{margin-top:8px;padding:8px 10px}
+  .controles{margin-top:10px}
+  .btn-play{width:72px;height:72px;font-size:1.8rem}
+  .toque{margin-top:6px}
+  .volume{margin-top:10px}
+  .autoplay{margin-top:2px;min-height:40px}
+  .acoes{margin-top:8px}
+  .redes{margin-top:8px}
+  .rodape{margin-top:12px}
+}
+@media (max-height:500px){
+  body{padding:6px 8px 12px}
+  .cartao{padding:8px 12px;border-radius:14px}
+  .logo{max-height:56px}
+  .nome{font-size:1.05rem;margin-top:4px}
+  .slogan{font-size:.85rem;margin-top:2px}
+  .slide{max-height:64px;margin-top:6px;border-radius:10px}
+  .relogio{margin-top:6px}
+  .hora{font-size:1.7rem}
+  .data{font-size:.85rem;min-height:1.1em}
+  .tocando{margin-top:6px;padding-top:6px}
+  .rotulo{font-size:.7rem}
+  .titulo{font-size:1rem;margin-top:2px}
+  .detalhe{font-size:.9rem;min-height:1.1em}
+  .barra{height:6px;margin-top:6px}
+  .aviso{margin-top:6px;padding:6px 8px;font-size:.9rem}
+  .controles{margin-top:6px}
+  .btn-play{width:60px;height:60px;font-size:1.5rem}
+  .toque{margin-top:4px}
+  .volume{margin-top:8px}
+  .volume button{height:40px}
+  .volume input{height:40px}
+  .autoplay{min-height:36px;margin-top:0}
+  .acoes{margin-top:6px}
+  .acoes button,.redes a{padding:8px 14px}
+  .redes{margin-top:6px}
+  .rodape{margin-top:10px;font-size:.8rem}
+}
+@media (max-height:400px){
+  .logo{max-height:40px}
+  .slide{max-height:44px}
+  .hora{font-size:1.4rem}
+  .data{font-size:.8rem}
+  .btn-play{width:52px;height:52px;font-size:1.3rem}
+  .tocando{margin-top:4px;padding-top:4px}
+  .controles{margin-top:4px}
+}

@@ -1,0 +1,13 @@
+SINAL / INFORME DE HORA - FORA da rotacao automatica (v3.2.2).
+O sinal da virada vem de hora-certa/, nesta precedencia:
+sinal.mp3 > sinal-hora.mp3 > sinal_hora.mp3 > Hora.mp3
+(candidato). Arquivo NESTA pasta nao vira sinal da virada
+sozinho: estes tocam por passo de evento (pasta
+vinhetas/sinal hora ou arquivo especifico) ou insercao.
+ANTES DE DIVULGAR (conteudo atual): em hora-certa/, o sinal em
+uso e Hora.mp3 (tom de 1,36 s, sem fala; conferir de ouvido),
+e os arquivos 0108-0115 tem fala gerada certa de 1:08 a 1:15
+(voz pode diferir do conjunto; ouvir e regravar se destoar)
+- detalhe em hora-certa/LEIA-ME.txt.
+Formato: MP3, 96-128 kbps recomendado.
+Este LEIA-ME sobe publico junto: nada de anotacao privada.

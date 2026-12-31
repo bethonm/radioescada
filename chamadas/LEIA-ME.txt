@@ -1,0 +1,14 @@
+CHAMADAS (insercao automatica) (v3.2.2)
+=======================================
+Pasta do dono: entra na grade como qualquer pasta nova e toca pela
+insercao automatica do config.js (padrao: a cada 8 musicas; mude ou
+apague a regra la). Tambem pode ser passo de evento ou pasta de
+bloco. MP3 96-128 kbps recomendado. Depois de mexer, gere a grade
+no PC ou envie ao GitHub (Actions gera sozinha). Esta pasta sobe
+inteira, inclusive este LEIA-ME publico: nada de anotacao privada.
+Espacamento insercao x vinheta: com
+espacamentoInsercaoVinhetaMusicas >= 1 (padrao) nada cola;
+com 0, insercao e vinheta podem tocar coladas.
+Espacamento insercao x vinheta: com
+espacamentoInsercaoVinhetaMusicas >= 1 (padrao) nada cola;
+com 0, insercao e vinheta podem tocar coladas.

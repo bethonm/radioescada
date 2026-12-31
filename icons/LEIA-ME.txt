@@ -1,0 +1,29 @@
+ICONES DO APP (v3.2.2)
+======================
+icon-192.png (192x192) e icon-512.png (512x512) sao icones de
+EXEMPLO: troque pelos seus com os MESMOS nomes e tamanhos.
+O manifest.webmanifest aponta para os dois (icone do app
+instalado) e o index.html usa o de 192 como icone da
+aba/instalacao. Nome ou tamanho diferente quebra o icone sem
+aviso na tela: confira no celular depois de trocar, junto com
+name/short_name do manifest.webmanifest e o titulo do
+index.html (exemplo "Sua Radio" nos tres). Icone, logo,
+manifest.webmanifest ou index.html AUSENTE e nomeado no
+Resumo, um a um: restaure com o mesmo nome.
+Rota D (repositorio existente incompleto): guarde os icones
+editados, o manifest.webmanifest e o titulo (<title> do
+index.html) antes de copiar o pacote por cima, reaplique
+depois (titulo: so o texto, no index novo) e confira - ver
+MANUAL/PASSO, rota D.
+Rota D (repositorio existente incompleto): guarde os icones
+editados, o manifest.webmanifest e o titulo (<title> do
+index.html) antes de copiar o pacote por cima, reaplique
+depois (titulo: so o texto, no index novo) e confira - ver
+MANUAL/PASSO, rota D.
+
+ENVIO AO GITHUB: esta pasta sobe inteira na lista branca,
+INCLUSIVE este LEIA-ME.txt - pode subir junto, nao precisa
+excluir um a um. Ele fica publico como o resto do repositorio:
+nao escreva anotacao privada nele. (MANUAL, PASSO_A_PASSO e
+backups/ ficam so no PC; a ferramenta SOBE para o Actions
+gerar a grade.)

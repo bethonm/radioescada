@@ -1,0 +1,6 @@
+VINHETAS EDUCATIVOS - FORA da rotacao automatica (v3.2.2).
+Tocam por insercao automatica (ja vem a cada 12 musicas no
+config.js) ou por passo de evento pasta vinhetas/educativos.
+Para entrar na rotacao comum, mova para vinhetas/padrao/.
+Este LEIA-ME sobe publico junto: nada de anotacao privada.
+Formato: MP3, 96-128 kbps recomendado.

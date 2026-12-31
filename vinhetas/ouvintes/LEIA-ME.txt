@@ -1,0 +1,6 @@
+OUVINTES - FORA da rotacao automatica (v3.2.2).
+Ponha MP3 aqui e toque por passo de evento (pasta
+vinhetas/ouvintes) ou insercao automatica no config.js.
+Pasta vazia nao entra na grade; o .gitkeep mantem a pasta
+viva no Git. Este LEIA-ME sobe publico junto.
+Formato: MP3, 96-128 kbps recomendado.

@@ -1,0 +1,227 @@
+# Nao sobe para o GitHub (Radio GitHub Automatica v3.2.2)
+# Padroes fortes do MANUAL.txt no Git: git add -A nao leva nada
+# disto, em qualquer nivel de pasta e em qualquer caixa
+# (maiuscula/minuscula, inclusive ANOTACAO com cedilha, .GitHub/
+# e __PyCache__ de outra caixa no Linux).
+# LIMITE HONESTO: .gitignore nao e cofre - nome diferente do
+# padrao escapa, arquivo ja commitado continua no historico,
+# upload manual pelo site NAO le .gitignore e .gitignore
+# ANINHADO presente no disco pode negar estes padroes
+# localmente (o Resumo avisa se achar um: apague-o);
+# arquivo JA RASTREADO (tracked) sobe mesmo barrado aqui
+# (o Resumo nomeia; git rm --cached tira do indice) e
+# .git/info/exclude tambem vale localmente (Resumo avisa
+# e o tamanho espelha os dois). Confira com
+# git status antes de enviar e nunca arraste segredo na mao;
+# segredo que ja subiu deve ser trocado/revogado, nao so apagado.
+# Audio/imagem com nome de segredo e conteudo legitimo (ex.:
+# senha-vitoria.mp3, token.mp3, confidenciais.mp3): as negacoes
+# de midia devolvem esses arquivos - midia EXATA com nome de
+# segredo (token.mp3) sobe POR DESENHO; confira o conteudo.
+# Pasta com nome de midia+segredo NAO libera o conteudo:
+# senhas.mp3/notas.txt (e qualquer arquivo dentro de pasta
+# com palavra barrada no nome) e barrado pelo bloco de
+# conteudo de pasta no fim, depois das negacoes de midia. O bloco forte (.env/chave/
+# id_*/.netrc/auth/executavel) e o .github vem DEPOIS das negacoes:
+# midia nao ressuscita segredo nem .github aninhado/outra caixa.
+# So o workflow da raiz volta. .gitignore aninhado nao sobe;
+# so o da raiz.
+# Acento vai literal (maiusculo e minusculo em padroes
+# separados): classe com acento nao casa no wildmatch do
+# git, que compara byte a byte. Forma decomposta (NFD, ex.:
+# nome copiado do macOS) tambem barra: e + circunflexo
+# combinante U+0302 em credencia/confidencia e c + cedilha
+# combinante U+0327 em anotacao/autenticacao - a marca
+# combinante vai literal (invisivel) nos padroes abaixo.
+[Bb][Aa][Cc][Kk][Uu][Pp][Ss]/
+[Bb][Aa][Cc][Kk][Uu][Pp]/
+[Dd][Ee][Ss][Kk][Tt][Oo][Pp].[Ii][Nn][Ii]
+[Tt][Hh][Uu][Mm][Bb][Ss].[Dd][Bb]
+.[Dd][Ss]_[Ss][Tt][Oo][Rr][Ee]
+__[Pp][Yy][Cc][Aa][Cc][Hh][Ee]__
+*.[Pp][Yy][Cc]
+*.[Tt][Mm][Pp]
+*.[Zz][Ii][Pp]
+*.[Rr][Aa][Rr]
+*.7[Zz]
+*.[Pp][Dd][Ff]
+*.[Bb][Aa][Kk]
+*.[Bb][Aa][Kk][0-9]*
+*.[Oo][Ll][Dd]
+*.[Oo][Ll][Dd][0-9]*
+*.[Tt][Mm][Pp][0-9]*
+**/[Mm][Aa][Nn][Uu][Aa][Ll].[Tt][Xx][Tt]*
+**/[Pp][Aa][Ss][Ss][Oo]_[Aa]_[Pp][Aa][Ss][Ss][Oo].[Tt][Xx][Tt]*
+**/[Mm][Aa][Nn][Uu][Aa][Ll][!A-Za-z.]*.[Tt][Xx][Tt]*
+**/[Mm][Aa][Nn][Uu][Aa][Ll][Ss].[Tt][Xx][Tt]*
+**/[Mm][Aa][Nn][Uu][Aa][Ll][Ss][!A-Za-z.]*.[Tt][Xx][Tt]*
+**/[Pp][Aa][Ss][Ss][Oo][ _-][Aa][ _-][Pp][Aa][Ss][Ss][Oo].[Tt][Xx][Tt]*
+**/[Pp][Aa][Ss][Ss][Oo][ _-][Aa][ _-][Pp][Aa][Ss][Ss][Oo][!A-Za-z.]*.[Tt][Xx][Tt]*
+**/[Mm][Aa][Nn][Uu][Aa][Ll].[Dd][Oo][Cc][Xx]*
+**/[Mm][Aa][Nn][Uu][Aa][Ll][Ss].[Dd][Oo][Cc][Xx]*
+**/[Mm][Aa][Nn][Uu][Aa][Ll][!A-Za-z.]*.[Dd][Oo][Cc][Xx]*
+**/[Mm][Aa][Nn][Uu][Aa][Ll][Ss][!A-Za-z.]*.[Dd][Oo][Cc][Xx]*
+**/[Mm][Aa][Nn][Uu][Aa][Ll].[Dd][Oo][Cc]*
+**/[Mm][Aa][Nn][Uu][Aa][Ll][Ss].[Dd][Oo][Cc]*
+**/[Mm][Aa][Nn][Uu][Aa][Ii][Ss].[Tt][Xx][Tt]*
+**/[Mm][Aa][Nn][Uu][Aa][Ii][Ss].[Dd][Oo][Cc][Xx]*
+**/[Mm][Aa][Nn][Uu][Aa][Ii][Ss].[Dd][Oo][Cc]*
+**/[Mm][Aa][Nn][Uu][Aa][Ii][Ss][!A-Za-z.]*.[Tt][Xx][Tt]*
+*[Ss][Ee][Nn][Hh][Aa]*
+*[Tt][Oo][Kk][Ee][Nn]*
+*[Ss][Ee][Gg][Rr][Ee][Dd][Oo]*
+*[Aa][Nn][Oo][Tt][Aa][Cc]*
+*[Aa][Nn][Oo][Tt][Aa]Ç*
+*[Aa][Nn][Oo][Tt][Aa]ç*
+*[Aa][Nn][Oo][Tt][Aa][Cc]̧*
+*[Pp][Aa][Ss][Ss][Ww][Oo][Rr][Dd]*
+*[Pp][Aa][Ss][Ss][Ww][Dd]*
+*[Pp][Aa][Ss][Ss][Pp][Hh][Rr][Aa][Ss][Ee]*
+*[Ss][Ee][Cc][Rr][Ee][Tt]*
+*[Cc][Rr][Ee][Dd][Ee][Nn][Cc][Ii][Aa]*
+*[Cc][Rr][Ee][Dd]Ê[Nn][Cc]*
+*[Cc][Rr][Ee][Dd]ê[Nn][Cc]*
+*[Cc][Rr][Ee][Dd][Ee]̂[Nn][Cc]*
+*[Cc][Rr][Ee][Dd][Ee][Nn][Tt][Ii][Aa][Ll]*
+*[Aa][Uu][Tt][Ee][Nn][Tt][Ii][Cc][Aa]Ç*
+*[Aa][Uu][Tt][Ee][Nn][Tt][Ii][Cc][Aa]ç*
+*[Aa][Uu][Tt][Ee][Nn][Tt][Ii][Cc][Aa][Cc]*
+*[Aa][Uu][Tt][Ee][Nn][Tt][Ii][Cc][Aa][Cc]̧*
+*[Aa][Pp][Ii][ _-][Kk][Ee][Yy]*
+*[Aa][Pp][Ii][Kk][Ee][Yy]*
+*[Cc][Hh][Aa][Vv][Ee]*
+*[Cc][Oo][Nn][Ff][Ii][Dd][Ee][Nn][Cc][Ii][Aa]*
+*[Cc][Oo][Nn][Ff][Ii][Dd]Ê[Nn][Cc]*
+*[Cc][Oo][Nn][Ff][Ii][Dd]ê[Nn][Cc]*
+*[Cc][Oo][Nn][Ff][Ii][Dd][Ee]̂[Nn][Cc]*
+*[Bb][Aa][Cc][Kk][Uu][Pp]*
+*[Pp][Rr][Ii][Vv][Aa][Tt][Ee][ _-][Kk][Ee][Yy]*
+*[Pp][Rr][Ii][Vv][Aa][Tt][Ee][Kk][Ee][Yy]*
+!*.[Mm][Pp]3
+!*.[Pp][Nn][Gg]
+!*.[Jj][Pp][Gg]
+!*.[Jj][Pp][Ee][Gg]
+!*.[Ww][Ee][Bb][Pp]
+!*.[Gg][Ii][Ff]
+!*.[Ii][Cc][Oo]
+!*.[Ss][Vv][Gg]
+.[Ee][Nn][Vv]
+.[Ee][Nn][Vv].*
+*.[Ee][Nn][Vv]
+*.[Ee][Nn][Vv].*
+*[Ee][Nn][Vv]
+*[Ee][Nn][Vv][^a-zA-Z]*
+*[Ee][Nn][Vv][Ss]
+*[Ee][Nn][Vv][Ss][^a-zA-Z]*
+![Ee][Nn][Vv].[Mm][Pp]3
+![Ee][Nn][Vv].[Pp][Nn][Gg]
+![Ee][Nn][Vv].[Jj][Pp][Gg]
+![Ee][Nn][Vv].[Jj][Pp][Ee][Gg]
+![Ee][Nn][Vv].[Ww][Ee][Bb][Pp]
+![Ee][Nn][Vv].[Gg][Ii][Ff]
+![Ee][Nn][Vv].[Ii][Cc][Oo]
+![Ee][Nn][Vv].[Ss][Vv][Gg]
+*[Ee][Nn][Vv][Rr][Cc]*
+*.[Kk][Ee][Yy]
+*.[Kk][Ee][Yy].*
+*.[Pp][Ee][Mm]
+*.[Pp][Ee][Mm].*
+*.[Pp]12
+*.[Pp]12.*
+*.[Pp][Ff][Xx]
+*.[Pp][Ff][Xx].*
+*[Ii][Dd]_[Rr][Ss][Aa]*
+*[Ii][Dd]_[Ee][Dd]25519*
+*[Ii][Dd]_[Ee][Cc][Dd][Ss][Aa]*
+*[Ii][Dd]_[Dd][Ss][Aa]*
+*[Nn][Ee][Tt][Rr][Cc]*
+[Gg][Rr][Aa][Dd][Ee]-[0-9]*.[Jj][Ss]
+[Pp][Rr][Oo][Gg][Rr][Aa][Mm][Aa][Cc][Aa][Oo]-[0-9]*.[Jj][Ss]
+*.[Ee][Xx][Ee]
+*.[Bb][Aa][Tt]
+*.[Pp][Ss]1
+*.[Cc][Mm][Dd]
+*.[Mm][Ss][Ii]
+*.[Vv][Bb][Ss]
+*.[Ss][Hh]
+*.[Dd][Ll][Ll]
+*.[Cc][Oo][Mm]
+.[Aa][Ww][Ss]
+.[Aa][Ww][Ss].*
+.[Ss][Ss][Hh]
+.[Ss][Ss][Hh].*
+.[Gg][Ii][Tt][Mm][Oo][Dd][Uu][Ll][Ee][Ss]
+*[Aa][Uu][Tt][Hh]
+*[Aa][Uu][Tt][Hh][._-]*
+*[Aa][Uu][Tt][Hh][0-9]*
+*[Aa][Uu][Tt][Hh][Ss]
+*[Aa][Uu][Tt][Hh][Ss][._-]*
+*[Aa][Uu][Tt][Hh][Ss][0-9]*
+*[Aa][Uu][Tt][Hh][^a-zA-Z]*
+*[Aa][Uu][Tt][Hh][Ss][^a-zA-Z]*
+# Conteudo de pasta com palavra barrada no nome
+# (v3.2.0): a negacao de midia devolve o ARQUIVO
+# token.mp3, nao o texto dentro de pasta com esse
+# nome (senhas.mp3/notas.txt nao sobe).
+**/*[Ss][Ee][Nn][Hh][Aa]*/**
+**/*[Tt][Oo][Kk][Ee][Nn]*/**
+**/*[Ss][Ee][Gg][Rr][Ee][Dd][Oo]*/**
+**/*[Aa][Nn][Oo][Tt][Aa][Cc]*/**
+**/*[Aa][Nn][Oo][Tt][Aa]Ç*/**
+**/*[Aa][Nn][Oo][Tt][Aa]ç*/**
+**/*[Aa][Nn][Oo][Tt][Aa][Cc]̧*/**
+**/*[Pp][Aa][Ss][Ss][Ww][Oo][Rr][Dd]*/**
+**/*[Pp][Aa][Ss][Ss][Ww][Dd]*/**
+**/*[Pp][Aa][Ss][Ss][Pp][Hh][Rr][Aa][Ss][Ee]*/**
+**/*[Ss][Ee][Cc][Rr][Ee][Tt]*/**
+**/*[Cc][Rr][Ee][Dd][Ee][Nn][Cc][Ii][Aa]*/**
+**/*[Cc][Rr][Ee][Dd]Ê[Nn][Cc]*/**
+**/*[Cc][Rr][Ee][Dd]ê[Nn][Cc]*/**
+**/*[Cc][Rr][Ee][Dd][Ee]̂[Nn][Cc]*/**
+**/*[Cc][Rr][Ee][Dd][Ee][Nn][Tt][Ii][Aa][Ll]*/**
+**/*[Aa][Uu][Tt][Ee][Nn][Tt][Ii][Cc][Aa]Ç*/**
+**/*[Aa][Uu][Tt][Ee][Nn][Tt][Ii][Cc][Aa]ç*/**
+**/*[Aa][Uu][Tt][Ee][Nn][Tt][Ii][Cc][Aa][Cc]*/**
+**/*[Aa][Uu][Tt][Ee][Nn][Tt][Ii][Cc][Aa][Cc]̧*/**
+**/*[Aa][Pp][Ii][Kk][Ee][Yy]*/**
+**/*[Cc][Hh][Aa][Vv][Ee]*/**
+**/*[Cc][Oo][Nn][Ff][Ii][Dd][Ee][Nn][Cc][Ii][Aa]*/**
+**/*[Cc][Oo][Nn][Ff][Ii][Dd]Ê[Nn][Cc]*/**
+**/*[Cc][Oo][Nn][Ff][Ii][Dd]ê[Nn][Cc]*/**
+**/*[Cc][Oo][Nn][Ff][Ii][Dd][Ee]̂[Nn][Cc]*/**
+**/*[Pp][Rr][Ii][Vv][Aa][Tt][Ee][Kk][Ee][Yy]*/**
+**/*[Bb][Aa][Cc][Kk][Uu][Pp]*/**
+**/*[Aa][Pp][Ii][ _-][Kk][Ee][Yy]*/**
+**/*[Pp][Rr][Ii][Vv][Aa][Tt][Ee][ _-][Kk][Ee][Yy]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ll].[Tt][Xx][Tt]*/**
+**/[Pp][Aa][Ss][Ss][Oo]_[Aa]_[Pp][Aa][Ss][Ss][Oo].[Tt][Xx][Tt]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ll][!A-Za-z.]*.[Tt][Xx][Tt]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ll][Ss].[Tt][Xx][Tt]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ll][Ss][!A-Za-z.]*.[Tt][Xx][Tt]*/**
+**/[Pp][Aa][Ss][Ss][Oo][ _-][Aa][ _-][Pp][Aa][Ss][Ss][Oo].[Tt][Xx][Tt]*/**
+**/[Pp][Aa][Ss][Ss][Oo][ _-][Aa][ _-][Pp][Aa][Ss][Ss][Oo][!A-Za-z.]*.[Tt][Xx][Tt]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ll].[Dd][Oo][Cc][Xx]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ll][Ss].[Dd][Oo][Cc][Xx]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ll][!A-Za-z.]*.[Dd][Oo][Cc][Xx]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ll][Ss][!A-Za-z.]*.[Dd][Oo][Cc][Xx]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ll].[Dd][Oo][Cc]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ll][Ss].[Dd][Oo][Cc]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ii][Ss].[Tt][Xx][Tt]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ii][Ss].[Dd][Oo][Cc][Xx]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ii][Ss].[Dd][Oo][Cc]*/**
+**/[Mm][Aa][Nn][Uu][Aa][Ii][Ss][!A-Za-z.]*.[Tt][Xx][Tt]*/**
+**/[Ee][Nn][Vv].*/**
+**/[Gg][Rr][Aa][Dd][Ee]-[0-9]*.[Jj][Ss]*/**
+**/[Pp][Rr][Oo][Gg][Rr][Aa][Mm][Aa][Cc][Aa][Oo]-[0-9]*.[Jj][Ss]*/**
+**/.[Gg][Ii][Tt][Mm][Oo][Dd][Uu][Ll][Ee][Ss]*/**
+**/[Dd][Ee][Ss][Kk][Tt][Oo][Pp].[Ii][Nn][Ii]*/**
+**/[Tt][Hh][Uu][Mm][Bb][Ss].[Dd][Bb]*/**
+**/.[Dd][Ss]_[Ss][Tt][Oo][Rr][Ee]*/**
+**/*__[Pp][Yy][Cc][Aa][Cc][Hh][Ee]__*/**
+**/.[Gg][Ii][Tt][Ii][Gg][Nn][Oo][Rr][Ee]
+!/.gitignore
+**/.[Gg][Ii][Tt][Hh][Uu][Bb]
+!/.github/
+**/.[Gg][Ii][Tt][Hh][Uu][Bb]/**
+!/.github/workflows/
+!/.github/workflows/gerar-grade.yml

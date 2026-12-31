@@ -1,0 +1,32 @@
+MUSICAS DA MADRUGADA (bloco padrao 00h-05h) (v3.2.2)
+====================================================
+
+Formato: MP3, 96 a 128 kbps (mono ou estereo). Acima disso estoura o teto
+de 1 GB do GitHub Pages e a banda de 100 GB/mes muito mais rapido.
+Nomeacao recomendada para arquivo NOVO: sem acento, sem espaco,
+minusculo, com hifen (evita confusao no GitHub/Windows).
+  Exemplo bom:  nome-da-musica.mp3
+  Evite em arquivo novo: Nome da Musica (1).MP3
+Nome com acento/espaco TOCA (o app codifica o caminho): nao
+precisa renomear arquivo/pasta existente do dono - as pastas
+vinhetão/ e spot saída/ e os arquivos com acento sao exemplo
+que toca.
+Titulo mostrado no app: vem do nome do arquivo (hifen vira espaco).
+Teto pratico: o site inteiro tem 1 GB. A 96 kbps, 1 hora de audio ~= 43 MB;
+1 GB ~= 23 horas de audio no total (musicas + vinhetas + comerciais).
+Depois de mexer nas pastas, gere a grade: no PC com
+Montar_Programacao.pyw ("Gerar grade.js") ou sozinha no GitHub pelo
+Actions a cada envio que mexa em MP3/config/programacao em
+main/master (ou Run workflow). Sem grade nova o app nao enxerga arquivo novo.
+E pasta nova so toca com regra (bloco/insercao/evento) - ver MANUAL.
+
+Rotacao sem repetir: embaralha com a semente do dia; todo ouvinte no
+mesmo dia/fuso ouve a mesma ordem, no dia seguinte muda.
+Os exemplo-*.mp3 sao tons sinteticos so para provar o mecanismo:
+apague quando colocar suas musicas.
+
+ENVIO AO GITHUB: esta pasta sobe inteira na lista branca, INCLUSIVE
+este LEIA-ME.txt - pode subir junto, nao precisa excluir um a um.
+Ele fica publico como o resto do repositorio: nao escreva anotacao
+privada nele. (MANUAL, PASSO_A_PASSO e backups/ ficam so no PC; a
+ferramenta SOBE para o Actions gerar a grade.)

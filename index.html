@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Radio GitHub Automatica v3.2.2 -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sua Radio</title>
+<meta name="description" content="Radio ao vivo sincronizada: todos ouvem a mesma programacao no mesmo instante, pelo fuso fixo da radio.">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="cartao">
+  <img id="logo" class="logo" src="logo/logo.png" alt="Logo da radio">
+  <h1 id="nomeRadio" class="nome" hidden></h1>
+  <p id="sloganRadio" class="slogan" hidden></p>
+
+  <img id="slide" class="slide" alt="" hidden>
+
+  <div class="relogio" aria-live="off">
+    <div id="hora" class="hora">--:--:--</div>
+    <div id="data" class="data">&nbsp;</div>
+  </div>
+
+  <section class="tocando" aria-live="polite">
+    <div class="rotulo">Tocando agora</div>
+    <div id="tituloAtual" class="titulo">Carregando a grade...</div>
+    <div id="detalheAtual" class="detalhe"></div>
+    <div class="barra" aria-hidden="true"><div id="progresso" class="progresso"></div></div>
+  </section>
+
+  <p id="aviso" class="aviso" role="status" hidden></p>
+
+  <div class="controles">
+    <button id="btnPlay" class="btn-play" type="button" aria-label="Ouvir">&#9654;</button>
+    <button id="btnPause" class="btn-play" type="button" aria-label="Pausar" hidden>&#9208;</button>
+  </div>
+  <p id="toqueParaOuvir" class="toque" hidden>Toque para ouvir</p>
+
+  <div class="volume">
+    <button id="btnMute" type="button" aria-label="Silenciar">&#128266;</button>
+    <input id="volume" type="range" min="0" max="100" value="90" aria-label="Volume">
+  </div>
+
+  <label class="autoplay">
+    <input id="autoplay" type="checkbox">
+    Tocar ao abrir
+  </label>
+
+  <div class="acoes">
+    <button id="btnInstalar" type="button" hidden>Instalar o app</button>
+    <button id="btnCompartilhar" type="button">Compartilhar</button>
+    <button id="btnCopiar" type="button">Copiar link</button>
+  </div>
+
+  <nav id="redes" class="redes" aria-label="Redes sociais"></nav>
+
+  <p class="rodape">Programacao ao vivo sincronizada: todos ouvem a mesma
+  programacao no mesmo instante, pelo fuso fixo da radio.
+  <span id="versaoApp">v3.2.2</span></p>
+</main>
+
+<audio id="audio" preload="none"></audio>
+<script src="config.js"></script>
+<script src="grade.js"></script>
+<script src="programacao.js"></script>
+<script src="motor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

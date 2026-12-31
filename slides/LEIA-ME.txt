@@ -1,0 +1,28 @@
+SLIDES OPCIONAIS (v3.2.2) - imagens que rodam acima do relogio
+==============================================================
+
+exemplo-slide-01.png e exemplo-slide-02.png sao slides de
+EXEMPLO (2 dos 14 arquivos EXEMPLO do pacote; os outros 12 sao
+os tons exemplo-*.mp3 das musicas): apague ou troque pelos
+seus antes de divulgar, senao eles rodam na tela do ouvinte.
+Formato: PNG, JPG, WEBP ou GIF (SVG nao entra). Tamanho sugerido
+1200x675, arquivo leve (ate ~300 KB cada). Sem slide, fica so a logo.
+Tempo de troca: slidesSegundos no config.js (padrao 8 s).
+Rota D (repositorio existente incompleto): guarde esta pasta
+com seus slides antes de copiar o pacote por cima, reaplique
+depois (apagando de novo os exemplo-slide que voltarem) e
+confira na previa - ver MANUAL/PASSO, rota D.
+Rota D (repositorio existente incompleto): guarde esta pasta
+com seus slides antes de copiar o pacote por cima, reaplique
+depois (apagando de novo os exemplo-slide que voltarem) e
+confira na previa - ver MANUAL/PASSO, rota D.
+Depois de mexer, gere a grade no PC ou envie ao GitHub
+(Actions gera sozinha, se o workflow estiver presente e
+valido - workflow semanticamente quebrado, ex.: sem push
+ou run: echo, e avisado no Resumo e nao gera).
+
+ENVIO AO GITHUB: esta pasta sobe inteira na lista branca, INCLUSIVE
+este LEIA-ME.txt - pode subir junto, nao precisa excluir um a um.
+Ele fica publico como o resto do repositorio: nao escreva anotacao
+privada nele. (MANUAL, PASSO_A_PASSO e backups/ ficam so no PC; a
+ferramenta SOBE para o Actions gerar a grade.)

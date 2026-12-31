@@ -1,0 +1,21 @@
+LOGO DA RADIO (v3.2.2)
+======================
+
+Troque logo.png pela sua logo (mesmo nome, pasta logo/).
+Sugerido: PNG 1000x500 ou quadrada, fundo transparente ou da cor do fundo
+do app. Nome e slogan ja vao na logo; o app nao mostra nome/slogan em
+texto, salvo mostrarNomeSlogan:true no config.js. Logo,
+icone, manifest.webmanifest ou index.html ausente e
+nomeado no Resumo; a leitura da logo tem teto de tamanho.
+Rota D (repositorio existente incompleto): guarde logo.png
+editada antes de copiar o pacote por cima, reaplique depois
+e confira na previa - ver MANUAL/PASSO, rota D.
+Rota D (repositorio existente incompleto): guarde logo.png
+editada antes de copiar o pacote por cima, reaplique depois
+e confira na previa - ver MANUAL/PASSO, rota D.
+
+ENVIO AO GITHUB: esta pasta sobe inteira na lista branca, INCLUSIVE
+este LEIA-ME.txt - pode subir junto, nao precisa excluir um a um.
+Ele fica publico como o resto do repositorio: nao escreva anotacao
+privada nele. (MANUAL, PASSO_A_PASSO e backups/ ficam so no PC; a
+ferramenta SOBE para o Actions gerar a grade.)

@@ -1,0 +1,32 @@
+VINHETAS (v3.2.2) - RAIZ E SUBPASTAS
+====================================
+Rotacao automatica (1 vinheta a cada N musicas e passo tipo
+"vinheta"): SOMENTE MP3 direto nesta pasta (vinhetas/) +
+vinhetas/padrao/**. As outras subpastas - educativos/,
+sinal hora/, spot entrada/, spot saída/, vinhetão/ e
+ouvintes/ - ficam FORA da rotacao: tocam por passo de evento
+ou insercao automatica no config.js (educativos ja vem a cada
+12 musicas). Passo de evento tipo pasta "vinhetas" e o pool
+recursivo TOTAL (todas as subpastas juntas) quando voce
+escolher explicitamente - diferente do passo tipo "vinheta".
+Subpasta nova sua tambem entra na grade, mas so toca com
+regra (evento/insercao): ler nao e tocar. O Resumo avisa
+quais subpastas ficaram fora da rotacao.
+Formato: MP3, 96-128 kbps recomendado; vinheta curta (3-8 s).
+Depois de mexer, gere a grade no PC ou envie ao GitHub
+(Actions gera sozinha, se o workflow estiver presente e
+valido - workflow semanticamente quebrado, ex.: sem push
+ou run: echo, e avisado no Resumo e nao gera).
+
+ENVIO AO GITHUB: esta pasta sobe inteira na lista branca,
+INCLUSIVE este LEIA-ME.txt e os das subpastas - pode subir
+junto, nao precisa excluir um a um. Eles ficam publicos como
+o resto do repositorio: nao escreva anotacao privada neles.
+(MANUAL, PASSO_A_PASSO e backups/ ficam so no PC; a ferramenta
+SOBE para o Actions gerar a grade.)
+
+vinhetaPasta (v3.2.2) pode trocar a rotacao automatica para
+outra pasta da grade; vazio mantem vinhetas/ + padrao/.
+Espacamento insercao x vinheta: com
+espacamentoInsercaoVinhetaMusicas >= 1 (padrao) nada cola;
+com 0, insercao e vinheta podem tocar coladas.

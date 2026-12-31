@@ -1,0 +1,6 @@
+SPOT DE ENTRADA - FORA da rotacao automatica (v3.2.2).
+Toca por passo de evento (pasta vinhetas/spot entrada) ou
+insercao automatica no config.js. Rotacao comum e so
+vinhetas/padrao/ + MP3 direto em vinhetas/.
+Este LEIA-ME sobe publico junto: nada de anotacao privada.
+Formato: MP3, 96-128 kbps recomendado.
